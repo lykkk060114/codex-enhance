@@ -21,7 +21,7 @@ dist = root / "dist"
 dist.mkdir(exist_ok=True)
 epoch = 1767225600
 files = ["installer.py", "common.py", "install.sh", "VERSION", "LICENSE",
-         "README.md", "CHANGELOG.md", "package.json", "THIRD_PARTY_NOTICES.md"]
+         "README.md", "CHANGELOG.md", "RELEASE.md", "package.json", "THIRD_PARTY_NOTICES.md"]
 if (root / "NOTICE").exists():
     files.append("NOTICE")
 files.extend((root / "assets.list").read_text().splitlines())
@@ -83,7 +83,8 @@ with tempfile.TemporaryDirectory() as temp:
         Architecture: all
         Section: utils
         Priority: optional
-        Maintainer: {name} contributors <maintainers@example.invalid>
+        Maintainer: lykkk060114 <lykkk060114@users.noreply.github.com>
+        Homepage: {meta['homepage']}
         Depends: {meta['depends']}
         Description: {meta['description']}
          Run {name} menu as your desktop user to install or restore settings.
@@ -94,7 +95,10 @@ with tempfile.TemporaryDirectory() as temp:
     binary.chmod(0o755)
     doc = pkg / "usr/share/doc" / name
     doc.mkdir(parents=True)
-    shutil.copyfile(root / "LICENSE", doc / "copyright")
+    with (doc / "copyright").open("wb") as out:
+        for item in ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]:
+            if (root / item).is_file():
+                out.write((root / item).read_bytes() + b"\n")
     desktop = pkg / f"usr/share/applications/{name}.desktop"
     desktop.parent.mkdir(parents=True)
     desktop.write_text(textwrap.dedent(f"""\

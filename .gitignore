@@ -1,4 +1,47 @@
-dist/
+# Local builds and downloads
+/dist/
+/build/
+*.deb
+*.run
+*.tar.gz
+*.part
+/SHA256SUMS
+
+# Python and test tools
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local settings, logs and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.log
+*.bak
+*.swp
+*~
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+/backups/
+/.local/
+/.config/
+/.cache/
+/installed.json
+
+# Prism engine, private configuration, wallpapers and runtime data
+/.codex-prism/
+/codex-prism/
+/config.json
+/wallpapers/
+node_modules/
+*.pid

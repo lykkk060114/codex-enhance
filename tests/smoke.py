@@ -6,7 +6,8 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-runfile = next((ROOT / "dist").glob("*.run"))
+version = (ROOT / "VERSION").read_text().strip()
+runfile = ROOT / "dist" / f"codex-prism-ubuntu-{version}.run"
 with tempfile.TemporaryDirectory() as d:
     home = Path(d) / "temporary home"
     cfg = home / ".codex-prism/config.json"

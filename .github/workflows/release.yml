@@ -25,8 +25,8 @@ jobs:
         with:
           name: packages
           path: dist/
-  draft:
-    if: startsWith(github.ref, 'refs/tags/v')
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: build
     permissions:
       contents: write
@@ -39,9 +39,10 @@ jobs:
         with:
           name: packages
           path: dist/
-      - name: Create draft
+      - name: Publish verified packages and corresponding source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --draft --title "$GITHUB_REF_NAME" --notes-file CHANGELOG.md
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes-file RELEASE.md
