@@ -1,0 +1,5 @@
+{
+  "darkPalette": "warm",
+  "motionLevel": "smooth",
+  "mascot": { "enabled": true, "group": "pair", "winter": false, "snow": false, "sleepOnIdle": true }
+}

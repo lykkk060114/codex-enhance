@@ -1,0 +1,14 @@
+{
+  "name": "codex-prism-ubuntu",
+  "title": "Codex Prism · Ubuntu 预设",
+  "description": "User-level Ubuntu installer and presets for the unofficial Codex Prism",
+  "notice": "需要原生客户端和 Node.js 22+。启动 Prism 后本机进程可能通过调试端口控制客户端。仅在可信电脑使用。安装时不启动客户端。",
+  "depends": "python3 (>= 3.12), ca-certificates",
+  "downloads": {
+    "Codex-Prism-v0.4.4-Linux.tar.gz": {
+      "url": "https://github.com/XiGuaOhh/codex-prism/releases/download/v0.4.4/Codex-Prism-v0.4.4-Linux.tar.gz",
+      "sha256": "40a1d42bb1eff5c4c9cb0ce5a861ea937b4de011021c56f0740314172b0e1ac9",
+      "size": 27138735
+    }
+  }
+}

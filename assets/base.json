@@ -1,0 +1,8 @@
+{
+  "enabled": true, "themeMode": "dark", "accent": "amber", "intensity": 81,
+  "glassStrength": 58, "liquidGlass": true, "ripple": "home", "highRefresh": false,
+  "performanceMode": false, "adaptiveFps": true, "deepSleep": true, "blurSaver": true,
+  "longChat": true, "inputPriority": true, "onDemand": true, "taskIsland": true,
+  "taskFlow": true, "smoothCaret": true, "petWorkbench": true,
+  "wallpaper": { "enabled": false, "kind": "none" }
+}

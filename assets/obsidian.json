@@ -1,0 +1,5 @@
+{
+  "darkPalette": "obsidian",
+  "motionLevel": "ultra",
+  "mascot": { "enabled": true, "group": "quad", "winter": true, "snow": true, "sleepOnIdle": true }
+}
